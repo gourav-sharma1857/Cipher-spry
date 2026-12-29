@@ -1,15 +1,18 @@
 {
   "files": {
-    "main.css": "/Cipher-spry/static/css/main.d9211ab1.css",
-    "main.js": "/Cipher-spry/static/js/main.c84ee628.js",
+    "main.css": "/Cipher-spry/static/css/main.773e0fd2.css",
+    "main.js": "/Cipher-spry/static/js/main.13845439.js",
     "static/js/453.dc73245c.chunk.js": "/Cipher-spry/static/js/453.dc73245c.chunk.js",
+    "static/media/barlow-latin-700-normal.woff2": "/Cipher-spry/static/media/barlow-latin-700-normal.576e8d76407de9c1054c.woff2",
+    "static/media/barlow-condensed-latin-600-normal.woff2": "/Cipher-spry/static/media/barlow-condensed-latin-600-normal.34be200096ebce15d628.woff2",
+    "static/media/barlow-latin-500-normal.woff2": "/Cipher-spry/static/media/barlow-latin-500-normal.ea2732b9a5e93853ebb8.woff2",
     "index.html": "/Cipher-spry/index.html",
-    "main.d9211ab1.css.map": "/Cipher-spry/static/css/main.d9211ab1.css.map",
-    "main.c84ee628.js.map": "/Cipher-spry/static/js/main.c84ee628.js.map",
+    "main.773e0fd2.css.map": "/Cipher-spry/static/css/main.773e0fd2.css.map",
+    "main.13845439.js.map": "/Cipher-spry/static/js/main.13845439.js.map",
     "453.dc73245c.chunk.js.map": "/Cipher-spry/static/js/453.dc73245c.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d9211ab1.css",
-    "static/js/main.c84ee628.js"
+    "static/css/main.773e0fd2.css",
+    "static/js/main.13845439.js"
   ]
 }
