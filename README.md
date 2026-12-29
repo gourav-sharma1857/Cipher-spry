@@ -1,5 +1,10 @@
 # Cipher-spry
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-wordmark-white.svg">
+  <img src="public/logo-wordmark.svg" alt="Cipher Spry" width="420">
+</picture>
+
 Cipher-spry is a pattern recognition and word puzzle game built with React.  
 Players are presented with a "transformed" word and must undo the rule that scrambled it. The rule is shown every round, and you enter the answer by rolling the letter wheels of a combination lock.
 

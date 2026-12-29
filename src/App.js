@@ -4,6 +4,7 @@ import Lock, { toPositions, toWord } from './Lock';
 import RuleDiagram from './RuleDiagram';
 import { LEVELS, createPuzzle, exampleFor, isCorrectGuess } from './game';
 
+const LOGO = `${process.env.PUBLIC_URL}/logo.svg`;
 const HOOKS = 10; // keys shown on the rack; the number beside it keeps counting
 const ALPHABET = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 
@@ -126,6 +127,7 @@ function App() {
         return (
             <main className="hallway">
                 <div className="sign">
+                    <img src={LOGO} alt="" />
                     <h1>Cipher Spry</h1>
                 </div>
                 <p className="intro">
@@ -160,6 +162,7 @@ function App() {
     return (
         <main className="game">
             <header>
+                <img className="logo" src={LOGO} alt="" />
                 <div className="title">
                     <h1>Cipher Spry</h1>
                     <button className="link" onClick={() => setLevel(null)}>Change level</button>

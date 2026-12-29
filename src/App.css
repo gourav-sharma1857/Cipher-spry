@@ -45,7 +45,10 @@
 }
 .sign {
   position: relative;
-  padding: 0.9rem 2.5rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.7rem, 3vw, 1.25rem);
+  padding: 0.9rem 2.5rem 0.9rem 2.25rem;
   border: 0.3rem solid #fff;
   border-radius: 0.75rem;
   outline: 0.4rem solid var(--ink);
@@ -64,8 +67,9 @@
 }
 .sign::before { left: 0.8rem; }
 .sign::after { right: 0.8rem; }
+.sign img { width: clamp(3rem, 14vw, 5.5rem); }
 .sign h1 {
-  font-size: clamp(2.25rem, 10vw, 4.25rem);
+  font-size: clamp(1.8rem, 8.5vw, 4.25rem);
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -82,7 +86,7 @@
   flex: 1;
   max-height: 40rem;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
   max-width: 46rem;
   margin-top: auto;
@@ -138,6 +142,7 @@
 /* --- Header: name, key rack and timer --- */
 .game { max-width: 66rem; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; }
 .game header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.logo { width: 3.75rem; }
 .title h1 { font-size: 1.6rem; line-height: 1.1; }
 .game dl { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
 .game dd { font: 600 1.9rem/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
@@ -500,7 +505,10 @@
 @media (max-width: 34rem) {
   .game { padding: 0.75rem 0.6rem 2rem; }
   .game header { margin-bottom: 0.75rem; padding: 0 0.25rem; }
-  .title h1 { font-size: 1.35rem; }
+  .game header { gap: 0.6rem; }
+  .game dl { gap: 0.8rem; }
+  .logo { width: 2.9rem; }
+  .title h1 { font-size: 1.2rem; }
   .dial { width: 4.25rem; height: 4.25rem; }
   .dial dt { padding-top: 0.85rem; }
   .door { padding: 1rem 0.9rem 1.25rem; border-width: 0.4rem; }
@@ -532,6 +540,13 @@
   .locker .plate { font-size: 1.05rem; padding: 0.3rem 1rem; }
   .locker .about, .locker .seconds { font-size: 0.95rem; }
   .padlock { width: 4rem; }
+}
+
+@media (max-width: 22rem) {
+  .logo { display: none; }
+  .locker { padding-inline: 0.3rem; }
+  .locker .about, .locker .seconds { font-size: 0.85rem; }
+  .locker .plate { padding: 0.3rem 0.7rem; font-size: 0.95rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
