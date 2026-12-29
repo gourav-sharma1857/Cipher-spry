@@ -1,38 +1,539 @@
-.App {
-  text-align: center;
+/* Each level has its own paint */
+.easy { --paint: #1d766c; --paint-light: #2b9185; --paint-dark: #11534c; }
+.medium { --paint: #2a5a9e; --paint-light: #3c72bd; --paint-dark: #1a3d70; }
+.hard { --paint: #a83a2c; --paint-light: #c5503f; --paint-dark: #76241a; }
+
+.link {
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.link:hover { text-decoration-thickness: 2px; }
+
+/* --- Parts shared by the small lockers and the big door --- */
+.vents {
+  display: block;
+  height: 2.6rem;
+  background:
+    linear-gradient(var(--paint-dark) 0.45rem, var(--paint-light) 0.45rem, var(--paint-light) 0.6rem, transparent 0.6rem)
+    0 0 / 100% 1rem;
+}
+.plate {
+  padding: 0.3rem 0.9rem;
+  border-radius: 0.25rem;
+  background:
+    radial-gradient(circle at 0.45rem 50%, #6d7d87 0.13rem, transparent 0.15rem),
+    radial-gradient(circle at calc(100% - 0.45rem) 50%, #6d7d87 0.13rem, transparent 0.15rem),
+    linear-gradient(#f2f6f8, var(--steel));
+  box-shadow: 0 2px 0 var(--paint-dark);
+  color: var(--ink);
+  font-weight: 700;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* --- Start screen --- */
+.hallway {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 100vh;
+  overflow-x: clip; /* the plain lockers run past the edge */
+  padding: 2.5rem 1rem 0;
+  /* The floor, with a skirting board */
+  background: linear-gradient(#17324d 0.6rem, #86a5ae 0.6rem, #9cb8bf) bottom / 100% 5.5rem no-repeat;
+}
+.sign {
+  position: relative;
+  padding: 0.9rem 2.5rem 1.1rem;
+  border: 0.3rem solid #fff;
+  border-radius: 0.75rem;
+  outline: 0.4rem solid var(--ink);
+  background: var(--ink);
+  box-shadow: 0 0.9rem 0 rgba(23, 50, 77, 0.18);
+  color: #fff;
+}
+.sign::before, .sign::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.35rem);
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--brass);
+}
+.sign::before { left: 0.8rem; }
+.sign::after { right: 0.8rem; }
+.sign h1 {
+  font-size: clamp(2.25rem, 10vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.intro {
+  max-width: 31rem;
+  margin: 2rem 0 1.75rem;
+  font-size: 1.2rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.lockers {
+  position: relative;
+  flex: 1;
+  max-height: 40rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  max-width: 46rem;
+  margin-top: auto;
+  margin-bottom: 2.5rem;
+  border: 0.5rem solid var(--ink);
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--ink);
+  gap: 0.4rem;
+  perspective: 70rem;
+}
+/* The rest of the hallway: plain lockers running off both sides of the screen */
+.lockers::before, .lockers::after {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  bottom: -0.5rem;
+  width: 100vw;
+  border-top: 0.4rem solid var(--ink);
+  background:
+    linear-gradient(#7f9ba5 0.4rem, transparent 0.4rem) 0 2rem / 100% 0.9rem no-repeat,
+    linear-gradient(#7f9ba5 0.4rem, transparent 0.4rem) 0 3rem / 100% 0.9rem no-repeat,
+    linear-gradient(#7f9ba5 0.4rem, transparent 0.4rem) 0 4rem / 100% 0.9rem no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 0.4rem, #a9c0c8 0.4rem 1.2rem, #9db6bf 1.2rem 11rem, #86a2ac 11rem 12rem);
+}
+.lockers::before { right: calc(100% + 0.5rem); }
+.lockers::after { left: calc(100% + 0.5rem); }
+.locker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 25rem;
+  padding: 1.5rem 1rem 1.25rem;
+  border: 0;
+  background: linear-gradient(100deg, var(--paint-light), var(--paint) 30%, var(--paint) 80%, var(--paint-dark));
+  box-shadow: inset 0 0 0 0.25rem var(--paint), inset 0 0 0 0.4rem var(--paint-dark);
+  color: #fff;
+  transform-origin: left;
+  transition: transform 0.3s ease-out;
+}
+.locker:hover, .locker:focus-visible { transform: rotateY(-14deg); }
+.locker:focus-visible { outline: 4px solid var(--brass); outline-offset: -0.7rem; }
+.locker .vents { width: 65%; }
+.locker .plate { margin-top: 1.1rem; font-size: 1.35rem; }
+.locker .about { margin-top: 0.8rem; line-height: 1.3; }
+.locker .seconds { font-weight: 700; }
+.padlock { width: 6.5rem; margin: auto 0 1rem; overflow: visible; filter: drop-shadow(0 0.3rem 0 rgba(0, 0, 0, 0.22)); }
+.padlock-shackle { fill: none; stroke: var(--steel); stroke-width: 8; transition: transform 0.25s ease-out; }
+.locker:hover .padlock-shackle, .locker:focus-visible .padlock-shackle { transform: translateY(-7px); }
+.padlock-body { fill: var(--brass); }
+.padlock-wheels { fill: #fff; }
+.padlock-lines { stroke: var(--ink); stroke-width: 1.5; }
+
+/* --- Header: name, key rack and timer --- */
+.game { max-width: 66rem; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; }
+.game header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.title h1 { font-size: 1.6rem; line-height: 1.1; }
+.game dl { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
+.game dd { font: 600 1.9rem/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+
+.keys { display: flex; align-items: center; gap: 0.5rem; }
+.rack {
+  display: flex;
+  height: 4.25rem;
+  padding: 0 0.6rem;
+  margin-right: 0.5rem;
+  background: linear-gradient(#8a5a33 1.2rem, #6b4323 1.2rem, #6b4323 1.4rem, transparent 1.4rem);
+  border-radius: 0.25rem;
+}
+.hook { position: relative; width: 1.6rem; }
+.hook::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0.45rem;
+  left: calc(50% - 0.2rem);
+  width: 0.4rem;
+  height: 0.65rem;
+  border-radius: 0.2rem;
+  background: var(--steel);
+}
+.key {
+  position: absolute;
+  top: 0.55rem;
+  left: calc(50% - 0.7rem);
+  width: 1.4rem;
+  fill: #e2a317;
+  stroke: #8f6206;
+  stroke-width: 1.5;
+  transform-origin: 50% 15%;
+  animation: hang 0.7s ease-out;
+}
+@keyframes hang {
+  0% { transform: rotate(28deg); }
+  40% { transform: rotate(-16deg); }
+  70% { transform: rotate(8deg); }
+}
+
+.dial { position: relative; width: 5rem; height: 5rem; text-align: center; }
+.dial svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.dial circle { fill: none; }
+.dial .dial-face { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.dial-ticks { stroke: #a9bac2; stroke-width: 5; stroke-dasharray: 0.6 4.4; }
+.dial-left { stroke: #1d766c; stroke-width: 5; transition: stroke-dasharray 1s linear; }
+.dial dt, .dial dd { position: relative; }
+.dial dt { padding-top: 1.15rem; font-size: 0.8rem; line-height: 1.1; }
+.hurry dd { color: var(--red); }
+.hurry .dial-left { stroke: var(--red); }
+
+/* --- The locker door --- */
+.door {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2.25rem;
+  padding: 1.5rem 2.25rem 2rem;
+  border: 0.6rem solid var(--ink);
+  border-radius: 0.75rem;
+  background: linear-gradient(100deg, var(--paint-light), var(--paint) 22%, var(--paint) 82%, var(--paint-dark));
+  box-shadow: inset 0 0 0 0.3rem var(--paint), inset 0 0 0 0.5rem var(--paint-dark), 0 1rem 0 rgba(23, 50, 77, 0.16);
+  color: #fff;
+  animation: arrive 0.3s ease-out;
+}
+@keyframes arrive { from { transform: translateY(1.5rem); opacity: 0; } }
+/* Hinges */
+.door::before, .door::after {
+  content: '';
+  position: absolute;
+  left: -1.05rem;
+  width: 1.1rem;
+  height: 4rem;
+  border-radius: 0.3rem;
+  background: linear-gradient(90deg, #8395a0, #eef3f5 45%, #8395a0);
+}
+.door::before { top: 4rem; }
+.door::after { bottom: 4rem; }
+.door :focus-visible { outline-color: #fff; }
+
+.door-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 2rem; }
+.door-top .vents { flex: 1; }
+
+/* The rule, on a note taped to the door */
+.note {
+  position: relative;
+  align-self: center;
+  padding: 2.25rem 1.75rem 1.5rem;
+  background: var(--paper);
+  box-shadow: 0 0.5rem 0 rgba(0, 0, 0, 0.18);
+  color: var(--ink);
+  transform: rotate(-1.2deg);
+}
+.note::before {
+  content: '';
+  position: absolute;
+  top: -0.9rem;
+  left: calc(50% - 3.25rem);
+  width: 6.5rem;
+  height: 1.8rem;
+  background: rgba(240, 180, 41, 0.85);
+  transform: rotate(2deg);
+}
+.note h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.2; text-wrap: balance; }
+
+.diagram { display: block; width: 100%; max-width: 24rem; margin: 1.1rem auto 0.9rem; }
+.diagram circle { fill: #e4edf0; }
+.diagram circle.after { fill: var(--ink); }
+.diagram text { font: 600 26px 'Barlow Condensed', sans-serif; text-anchor: middle; fill: var(--ink); }
+.diagram text.after { fill: #fff; }
+.diagram .move { fill: none; stroke: var(--paint); stroke-width: 3; }
+.diagram marker path { fill: var(--paint); }
+.diagram .idle .move { stroke: #b4c3ca; stroke-dasharray: 3 5; }
+.diagram rect { fill: var(--paint); }
+.diagram text.label { font-size: 17px; fill: #fff; }
+
+/* --- The lock --- */
+.lock { --row: 3.25rem; position: relative; max-width: 27rem; margin: 0 auto; padding-top: 7.5rem; }
+
+/* The steel plate the lock hangs from */
+.hasp {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 2.5rem);
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(circle at 0.7rem 0.7rem, #6d7d87 0.2rem, transparent 0.22rem),
+    radial-gradient(circle at calc(100% - 0.7rem) 0.7rem, #6d7d87 0.2rem, transparent 0.22rem),
+    radial-gradient(ellipse at 50% 62%, var(--paint-dark) 1.05rem, transparent 1.1rem),
+    linear-gradient(120deg, #eef3f5, #a5b5bd);
+  box-shadow: 0 0.3rem 0 rgba(0, 0, 0, 0.22);
+}
+.shackle {
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  width: 11.5rem;
+  margin-left: -5.75rem;
+  overflow: visible;
+  fill: none;
+  transform-origin: 90% 100%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.shackle-edge { stroke: #4b5f6d; stroke-width: 30; }
+.shackle-steel { stroke: #b9c7cf; stroke-width: 23; }
+.shackle-shine { stroke: #f4f8fa; stroke-width: 5; }
+.is-correct .shackle { transform: translateY(-0.25rem) rotate(18deg); }
+
+.lock-body {
+  position: relative;
+  padding: 0.9rem 1.5rem 0.9rem;
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(circle at 1.15rem 1.15rem, #9a6a08 0.28rem, transparent 0.3rem),
+    radial-gradient(circle at calc(100% - 1.15rem) 1.15rem, #9a6a08 0.28rem, transparent 0.3rem),
+    radial-gradient(circle at 1.15rem calc(100% - 1.15rem), #9a6a08 0.28rem, transparent 0.3rem),
+    radial-gradient(circle at calc(100% - 1.15rem) calc(100% - 1.15rem), #9a6a08 0.28rem, transparent 0.3rem),
+    linear-gradient(115deg, #ffd769, var(--brass) 35%, #f7c750 55%, #dd9c17);
+  box-shadow: inset 0 0.2rem 0 #ffe7a3, 0 0.55rem 0 #a87108, 0 1.1rem 0 rgba(0, 0, 0, 0.2);
+  color: var(--ink);
+}
+.is-incorrect .lock-body { animation: rattle 0.4s; }
+@keyframes rattle {
+  20%, 60% { transform: translateX(-0.5rem); }
+  40%, 80% { transform: translateX(0.5rem); }
+}
+
+.stamped, .wheels { display: grid; grid-template-columns: repeat(5, 1fr); }
+.stamped {
+  margin-bottom: 0.5rem;
+  font: 600 2.25rem/1.1 'Barlow Condensed', sans-serif;
+  text-align: center;
+  text-shadow: 0 1.5px 0 #ffe7a3;
+}
+.keyhole {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.75rem auto 0.8rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.keyhole::after {
+  content: '';
+  display: block;
+  width: 0.7rem;
+  height: 1rem;
+  margin: 0 auto;
+  background: var(--ink);
+  transform: translateY(0.75rem);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+}
+
+/* One continuous barrel, with red pointers marking the row that counts */
+.wheels {
+  position: relative;
+  height: calc(var(--row) * 3);
+  border-radius: 0.5rem;
+  background: var(--ink);
+  box-shadow: 0 0 0 0.25rem var(--ink);
+  gap: 3px;
+}
+.wheels::before, .wheels::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 0.5rem);
+  border: 0.5rem solid transparent;
+}
+.wheels::before { left: -1rem; border-left: 0.75rem solid var(--red); }
+.wheels::after { right: -1rem; border-right: 0.75rem solid var(--red); }
+
+.wheel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#7d929d, #fff 34%, #fff 66%, #7d929d);
+}
+/* Ridges along the edge of each wheel */
+.wheel::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.35rem;
+  background: repeating-linear-gradient(rgba(23, 50, 77, 0.35) 0 2px, transparent 2px 7px);
+  pointer-events: none;
+}
+.wheel:focus-within { box-shadow: inset 0 0 0 4px var(--red); }
+
+.letters span {
+  position: absolute;
+  top: var(--row);
+  left: 0;
+  width: 100%;
+  height: var(--row);
+  font: 600 1.7rem/var(--row) 'Barlow Condensed', sans-serif;
+  text-align: center;
+  color: #40535f;
+  transform: translateY(calc(var(--offset) * var(--row)));
+  transition: transform 0.16s ease-out, font-size 0.16s ease-out;
+}
+.letters .current { font-size: 2.9rem; color: var(--ink); }
+
+.wheel input, .roll {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--row);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.wheel input {
+  top: var(--row);
+  color: transparent;
+  caret-color: transparent;
+  font-size: 1rem; /* smaller text makes iPhones zoom in */
+  text-align: center;
+  outline: none;
+}
+.wheel input::selection { background: transparent; }
+.roll-up { top: 0; }
+.roll-down { bottom: 0; }
+.roll:hover { background: rgba(23, 50, 77, 0.14); }
+
+/* Sparks when the lock opens */
+.sparks { position: absolute; top: 6.5rem; left: 50%; }
+.sparks i {
+  position: absolute;
+  width: 0.55rem;
+  height: 1.4rem;
+  margin: -0.7rem -0.275rem;
+  border-radius: 0.3rem;
+  background: var(--brass);
+  opacity: 0;
+  animation: spark 0.75s ease-out;
+}
+.sparks i:nth-child(even) { background: #fff; }
+@keyframes spark {
+  from { transform: rotate(var(--turn)) translateY(-3rem); opacity: 1; }
+  to { transform: rotate(var(--turn)) translateY(-13rem) scaleY(0.3); opacity: 0; }
+}
+
+/* --- Result and actions --- */
+.message {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  min-height: 3.4rem;
+  margin: 1.4rem 0 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.5rem;
+  min-height: 6.5rem;
+  align-content: flex-start;
+}
+.actions .primary { flex-basis: 15rem; }
+.primary {
+  padding: 0.8rem 1.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0 0.35rem 0 var(--steel);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.primary:hover:not(:disabled) { background: #ffe9ad; }
+.primary:active:not(:disabled) { transform: translateY(0.25rem); box-shadow: 0 0.1rem 0 var(--steel); }
+.primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* --- Numbered alphabet, on a steel ruler --- */
+.ruler {
+  margin-top: 2rem;
+  padding: 0 1rem 0.6rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(#f5f8fa, var(--steel));
+  box-shadow: 0 0.4rem 0 rgba(23, 50, 77, 0.2);
+}
+.ruler ol {
+  display: grid;
+  grid-template-columns: repeat(26, 1fr);
+  list-style: none;
+  font-size: 0.875rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ruler li {
+  padding-top: 0.9rem;
+  line-height: 1.3;
+  /* One long mark per letter, with short ones between */
+  background:
+    linear-gradient(var(--ink), var(--ink)) 50% 0 / 2px 0.75rem no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 1px 0.4rem no-repeat;
+}
+.ruler b { display: block; font: 600 1.25rem/1.2 'Barlow Condensed', sans-serif; }
+.ruler p { margin-top: 0.4rem; font-size: 0.9375rem; text-align: center; }
+
+/* --- Smaller screens --- */
+@media (max-width: 56rem) {
+  .door { grid-template-columns: 1fr; padding: 1.25rem 1.25rem 1.5rem; }
+  .note { width: 100%; max-width: 30rem; justify-self: center; }
+  .bench { margin-top: 0.75rem; }
+}
+@media (max-width: 44rem) {
+  .rack { display: none; }
+  .ruler ol { grid-template-columns: repeat(13, 1fr); row-gap: 0.4rem; }
+}
+@media (max-width: 34rem) {
+  .game { padding: 0.75rem 0.6rem 2rem; }
+  .game header { margin-bottom: 0.75rem; padding: 0 0.25rem; }
+  .title h1 { font-size: 1.35rem; }
+  .dial { width: 4.25rem; height: 4.25rem; }
+  .dial dt { padding-top: 0.85rem; }
+  .door { padding: 1rem 0.9rem 1.25rem; border-width: 0.4rem; }
+  .door::before, .door::after { display: none; }
+  .door-top { gap: 1rem; }
+  .note { padding: 1.5rem 1rem 1rem; }
+  .note p { font-size: 1rem; }
+  .diagram { max-width: 17rem; margin: 0.75rem auto 0.6rem; }
+  /* Keep the rule, the wheels and the button close together; the diagram already shows the example */
+  .door { gap: 0.75rem; }
+  .door-top .vents { height: 1.6rem; }
+  .note .example {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .bench { margin-top: 0.25rem; }
+  .lock { --row: 2.8rem; padding-top: 4.6rem; }
+  .hasp { width: 3.75rem; height: 3.6rem; left: calc(50% - 1.875rem); }
+  .shackle { top: 0.6rem; width: 7.5rem; margin-left: -3.75rem; }
+  .lock-body { padding: 0.6rem 1.25rem 0.9rem; }
+  .keyhole { display: none; }
+  .message { margin: 1rem 0 0.4rem; min-height: 3rem; font-size: 1.15rem; }
+  .hallway { padding-top: 1.75rem; }
+  .intro { margin: 1.75rem 0 1.5rem; font-size: 1.1rem; }
+  .locker { min-height: 23rem; padding: 1.25rem 0.5rem 1rem; }
+  .locker .plate { font-size: 1.05rem; padding: 0.3rem 1rem; }
+  .locker .about, .locker .seconds { font-size: 0.95rem; }
+  .padlock { width: 4rem; }
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

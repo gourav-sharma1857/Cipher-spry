@@ -1,24 +1,23 @@
 # Cipher-spry
 
 Cipher-spry is a pattern recognition and word puzzle game built with React.  
-Players are presented with a "transformed" word and must deduce the original word by recognizing the underlying pattern or cipher. The game features multiple difficulty levels, a timer, scoring, hints, and a colorful interactive UI.
+Players are presented with a "transformed" word and must undo the rule that scrambled it. The rule is shown every round, and you enter the answer by rolling the letter wheels of a combination lock.
 
 ## Features
 
-- Multiple difficulty levels (Easy, Medium, Hard)
+- 30 cipher rules across three difficulty levels: harder levels use harder rules and a shorter timer
 - Timer and scoring system
-- Real-time feedback on guesses
-- Hints for each puzzle
-- Reveal answer and alphabet reference tools
+- The rule, a worked example and a diagram are shown in every round
+- Letter wheels you can type on, roll with the arrow keys, or tap
+- Numbered alphabet for the arithmetic rules
 - Responsive design for desktop and mobile
 
 ## How to Play
 
-1. Select a difficulty level to start a new game.
-2. A transformed word will appear. Type your guess for the original word.
-3. Submit your answer before the timer runs out.
-4. Use hints if you get stuck, or reveal the answer (with a score penalty).
-5. Try to get the highest score possible!
+1. Choose a level.
+2. Read the rule. It tells you how the word was scrambled.
+3. Undo it: set each wheel to the original letter, by typing or rolling.
+4. Open the lock before the time runs out. A right answer earns a key. A wrong one, or showing the word, costs one.
 
 ## Running Locally
 
@@ -41,11 +40,19 @@ Players are presented with a "transformed" word and must deduce the original wor
 This project is deployed using GitHub Pages:  
 [https://gourav-sharma1857.github.io/Cipher-spry/](https://gourav-sharma1857.github.io/Cipher-spry/)
 
+## How It Works
+
+The whole game runs in the browser, so rounds start instantly.
+
+- `src/patterns.js` – the cipher rules, their levels and descriptions
+- `src/words.js` – the words puzzles are picked from
+- `src/dictionary.js` – every word accepted as a guess
+- `src/Lock.js` – the combination lock
+- `src/RuleDiagram.js` – the drawing of what each rule does
+- `src/game.js` – picking puzzles and checking answers
+
+Run the tests with `npm test`.
+
 ## Backend
 
-The frontend expects a backend API that provides transformed words and pattern information.  
-Make sure your backend is deployed and accessible to the frontend for full functionality.
-
----
-
-Feel free to customize this README further for your needs!
+[cipher-spry-backend](https://github.com/gourav-sharma1857/cipher-spry-backend) is a Flask API that serves the same 30 rules. The game no longer needs it to run.
